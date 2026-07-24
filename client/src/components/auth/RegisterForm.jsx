@@ -91,7 +91,7 @@ const [formData, setFormData] = useState({
             onChange={handleChange}
             type="text"
             placeholder="Enter your full name"
-            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition"
+            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition"
           />
         </div>
       </div>
@@ -114,7 +114,7 @@ const [formData, setFormData] = useState({
             onChange={handleChange}
             type="email"
             placeholder="Enter your email"
-            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition"
+            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition"
           />
         </div>
       </div>
@@ -137,7 +137,7 @@ const [formData, setFormData] = useState({
       onChange={handleChange}
       autoComplete="tel"
       placeholder="Enter your phone number"
-      className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition"
+      className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition"
     />
   </div>
    </div>
@@ -159,7 +159,7 @@ const [formData, setFormData] = useState({
             onChange={handleChange}
             type={showPassword ? "text" : "password"}
             placeholder="Create a password"
-            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-12 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition"
+            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-12 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition"
           />
 
           <button
@@ -190,7 +190,7 @@ const [formData, setFormData] = useState({
             onChange={handleChange}
             type={showConfirm ? "text" : "password"}
             placeholder="Confirm your password"
-            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-12 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition"
+            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-12 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition"
           />
 
           <button
@@ -206,7 +206,7 @@ const [formData, setFormData] = useState({
       {/* Register Button */}
       <button
         type="submit"
-        className="w-full bg-pink-600 hover:bg-pink-700 text-white py-3 rounded-xl font-semibold transition"
+        className="w-full bg-slate-600 hover:bg-slate-700 text-white py-3 rounded-xl font-semibold transition"
       >
         Create Account
       </button>
@@ -216,7 +216,7 @@ const [formData, setFormData] = useState({
         Already have an account?{" "}
         <Link
           to="/login"
-          className="text-pink-600 font-semibold hover:underline"
+          className="text-slate-600 font-semibold hover:underline"
         >
           Login
         </Link>

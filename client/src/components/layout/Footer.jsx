@@ -3,14 +3,14 @@ import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-gray-300">
+    <footer id="contact" className="bg-gray-900 text-gray-300">
       <div className="max-w-7xl mx-auto px-8 py-16">
 
         <div className="grid md:grid-cols-3 gap-12">
 
           {/* Brand */}
           <div>
-            <h2 className="text-3xl font-bold text-pink-500">
+            <h2 className="text-3xl font-bold text-slate-500">
               FindIT
             </h2>
 
@@ -29,28 +29,21 @@ const Footer = () => {
             <div className="flex flex-col gap-3">
               <Link
                 to="/"
-                className="hover:text-pink-400 transition duration-300"
+                className="hover:text-slate-400 transition duration-300"
               >
                 Home
               </Link>
 
               <Link
-                to="/dashboard"
-                className="hover:text-pink-400 transition duration-300"
-              >
-                Browse Items
-              </Link>
-
-              <Link
                 to="/login"
-                className="hover:text-pink-400 transition duration-300"
+                className="hover:text-slate-400 transition duration-300"
               >
                 Login
               </Link>
 
               <Link
                 to="/register"
-                className="hover:text-pink-400 transition duration-300"
+                className="hover:text-slate-400 transition duration-300"
               >
                 Register
               </Link>
@@ -72,7 +65,7 @@ const Footer = () => {
                 href="https://github.com/yourusername"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-pink-400 transition duration-300"
+                className="hover:text-slate-400 transition duration-300"
               >
                 <FaGithub />
               </a>
@@ -81,7 +74,7 @@ const Footer = () => {
                 href="https://linkedin.com/in/yourprofile"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-pink-400 transition duration-300"
+                className="hover:text-slate-400 transition duration-300"
               >
                 <FaLinkedin />
               </a>
@@ -90,7 +83,7 @@ const Footer = () => {
                 href="https://instagram.com/yourusername"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-pink-400 transition duration-300"
+                className="hover:text-slate-400 transition duration-300"
               >
                 <FaInstagram />
               </a>

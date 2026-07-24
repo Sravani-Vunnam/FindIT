@@ -1,5 +1,7 @@
 @import "tailwindcss";
-
+body {
+  font-family: "Inter", sans-serif;
+}
 html {
   scroll-behavior: smooth;
 }
@@ -26,4 +28,7 @@ body {
 
 .float {
   animation: float 4s ease-in-out infinite;
+}
+html {
+  scroll-behavior: smooth;
 }

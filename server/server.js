@@ -7,6 +7,7 @@ const authMiddleware = require("./middleware/authMiddleware");
 const itemRoutes = require("./routes/itemRoutes");
 const uploadRoutes = require("./routes/uploadRoutes");
 const claimRoutes = require("./routes/claimRoutes");
+const userRoutes = require("./routes/userRoutes");
 
 // Middleware
 
@@ -16,6 +17,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/items", itemRoutes);
 app.use("/api/upload", uploadRoutes);
 app.use("/api/claims", claimRoutes);
+app.use("/api/users", userRoutes);
 
 // Test Route
 app.get("/", (req, res) => {

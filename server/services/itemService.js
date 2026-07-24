@@ -6,7 +6,9 @@ const createItemService = async (data, user) => {
         description,
         category,
         location,
-        type
+        type,
+        item_date,
+        contact_number
     } = data;
 
     if (!title || !description || !category || !location || !type) {
@@ -15,8 +17,8 @@ const createItemService = async (data, user) => {
 
     const [result] = await pool.execute(
         `INSERT INTO items
-        (title, description, category, location, type, status, owner_id)
-        VALUES (?, ?, ?, ?, ?, ?, ?)`,
+        (title, description, category, location, type, status, owner_id,item_date,contact_number)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
         [
             title,
             description,
@@ -24,7 +26,9 @@ const createItemService = async (data, user) => {
             location,
             type,
             "Open",
-            user.userId
+            user.userId,
+            item_date,
+            contact_number
         ]
     );
 
@@ -49,6 +53,8 @@ const createItemService = async (data, user) => {
         type,
         status: "Open",
         ownerId: user.userId,
+        item_date,
+        contact_number,
         imageUrls: data.imageUrls || []
     };
 };
@@ -101,9 +107,13 @@ const getAllItemsService = async (queryParams) => {
     }
 
     if (status) {
-        whereClause += ` AND i.status = ?`;
-        values.push(status);
-    }
+    whereClause += ` AND i.status = ?`;
+    values.push(status);
+} else {
+    // By default, only show open items
+    whereClause += ` AND i.status = ?`;
+    values.push("Open");
+}
 
     // Count query
     const countSql = `
@@ -119,13 +129,16 @@ const getAllItemsService = async (queryParams) => {
     // Main query
     let sql = `
         SELECT
-            i.*,
-            GROUP_CONCAT(img.image_url) AS images
-        FROM items i
-        LEFT JOIN item_images img
-        ON i.id = img.item_id
-        ${whereClause}
-        GROUP BY i.id
+    i.*,
+    u.name AS owner_name,
+    GROUP_CONCAT(img.image_url) AS images
+FROM items i
+LEFT JOIN users u
+ON i.owner_id = u.id
+LEFT JOIN item_images img
+ON i.id = img.item_id
+${whereClause}
+GROUP BY i.id, u.name
     `;
 
     // Sorting
@@ -145,12 +158,9 @@ const getAllItemsService = async (queryParams) => {
     }
 
     // Pagination
-    sql += ` LIMIT ? OFFSET ?`;
+sql += ` LIMIT ${limitNumber} OFFSET ${offset}`;
 
-    const queryValues = [...values, limitNumber, offset];
-
-    const [rows] = await pool.execute(sql, queryValues);
-
+const [rows] = await pool.execute(sql, values);
     return {
         page: pageNumber,
         limit: limitNumber,
@@ -165,10 +175,16 @@ const getAllItemsService = async (queryParams) => {
             type: item.type,
             status: item.status,
             ownerId: item.owner_id,
+            owner_name: item.owner_name,
+            item_date: item.item_date,
+            contact_number: item.contact_number,
             imageUrls: item.images ? item.images.split(",") : []
+               
         }))
     };
+    
 };
+
 const getMyItemsService = async (userId) => {
 
     const [rows] = await pool.execute(
@@ -195,25 +211,34 @@ const getMyItemsService = async (userId) => {
         type: item.type,
         status: item.status,
         ownerId: item.owner_id,
+        item_date: item.item_date,
+        contact_number: item.contact_number,
         imageUrls: item.images ? item.images.split(",") : []
     }));
 };
 
 const getItemByIdService = async (itemId) => {
 
-    const [rows] = await pool.execute(
-        `
-        SELECT
-            i.*,
-            GROUP_CONCAT(img.image_url) AS images
-        FROM items i
-        LEFT JOIN item_images img
-        ON i.id = img.item_id
-        WHERE i.id = ?
-        GROUP BY i.id
-        `,
-        [itemId]
-    );
+const [rows] = await pool.execute(
+    `
+    SELECT
+        i.*,
+        u.name AS owner_name,
+        GROUP_CONCAT(img.image_url) AS images
+    FROM items i
+
+    LEFT JOIN users u
+    ON i.owner_id = u.id
+
+    LEFT JOIN item_images img
+    ON i.id = img.item_id
+
+    WHERE i.id = ?
+
+    GROUP BY i.id, u.name
+    `,
+    [itemId]
+);
 
     if (rows.length === 0) {
         throw new Error("Item not found.");
@@ -230,6 +255,9 @@ const getItemByIdService = async (itemId) => {
         type: item.type,
         status: item.status,
         ownerId: item.owner_id,
+        owner_name: item.owner_name,
+        item_date: item.item_date,
+        contact_number: item.contact_number,
         imageUrls: item.images ? item.images.split(",") : []
     };
 };
@@ -258,6 +286,8 @@ const updateItemService = async (itemId, data, userId) => {
             category=?,
             location=?,
             type=?,
+            item_date=?,
+            contact_number=?,
             updated_at=NOW()
         WHERE id=?
         `,
@@ -267,6 +297,8 @@ const updateItemService = async (itemId, data, userId) => {
             data.category,
             data.location,
             data.type,
+            data.item_date,
+            data.contact_number,
             itemId
         ]
     );

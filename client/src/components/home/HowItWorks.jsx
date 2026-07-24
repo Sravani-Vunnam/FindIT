@@ -6,19 +6,19 @@ import {
 
 const steps = [
   {
-    icon: <ClipboardPlus size={42} className="text-pink-600" />,
+    icon: <ClipboardPlus size={42} className="text-slate-600" />,
     title: "Report an Item",
     description:
       "Quickly report a lost or found item with details and photos.",
   },
   {
-    icon: <Search size={42} className="text-pink-600" />,
+    icon: <Search size={42} className="text-slate-600" />,
     title: "Browse Listings",
     description:
       "Explore recently reported lost and found items across campus.",
   },
   {
-    icon: <Handshake size={42} className="text-pink-600" />,
+    icon: <Handshake size={42} className="text-slate-600" />,
     title: "Claim & Reunite",
     description:
       "Verify ownership and safely reconnect with your belongings.",
@@ -27,13 +27,13 @@ const steps = [
 
 const HowItWorks = () => {
   return (
-    <section className="py-24 bg-white">
+    <section id="about" className="py-24 bg-white">
       <div className="max-w-7xl mx-auto px-8">
 
         {/* Heading */}
         <div className="text-center mb-16">
 
-          <span className="text-pink-600 font-semibold uppercase tracking-widest">
+          <span className="text-slate-600 font-semibold uppercase tracking-widest">
             Simple Process
           </span>
 
@@ -55,7 +55,7 @@ const HowItWorks = () => {
 
             <div
               key={index}
-              className="bg-pink-50 rounded-3xl p-10 text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
+              className="bg-slate-50 rounded-3xl p-10 text-center hover:-translate-y-2 hover:shadow-xl transition-all duration-300"
             >
 
               <div className="w-20 h-20 rounded-full bg-white flex items-center justify-center mx-auto shadow-md">

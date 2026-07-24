@@ -3,7 +3,8 @@ const {
     getClaimsForMyItemsService,
     approveClaimService,
     rejectClaimService,
-    getMyRequestsService
+    getMyRequestsService,
+    markAsReturnedService
 } = require("../services/claimService");
 const createClaim = async (req, res) => {
     try {
@@ -48,11 +49,14 @@ const getClaimsForMyItems = async (req, res) => {
 const approveClaim = async (req, res) => {
     try {
 
-        const claim = await approveClaimService(
-            req.params.id,
-            req.user.userId
-        );
+        const { meetingLocation, handoverMessage } = req.body;
 
+const claim = await approveClaimService(
+    req.params.id,
+    req.user.userId,
+    meetingLocation,
+    handoverMessage
+);
         res.status(200).json({
             success: true,
             message: "Claim approved successfully.",
@@ -111,10 +115,34 @@ const getMyRequests = async (req, res) => {
 
     }
 };
+const markAsReturned = async (req, res) => {
+    try {
+
+        const claim = await markAsReturnedService(
+            req.params.id,
+            req.user.userId
+        );
+
+        res.status(200).json({
+            success: true,
+            message: "Item marked as returned successfully.",
+            claim
+        });
+
+    } catch (error) {
+
+        res.status(400).json({
+            success: false,
+            message: error.message
+        });
+
+    }
+};
 module.exports = {
     createClaim,
     getClaimsForMyItems,
     approveClaim,
     rejectClaim,
-    getMyRequests
+    getMyRequests,
+    markAsReturned
 };

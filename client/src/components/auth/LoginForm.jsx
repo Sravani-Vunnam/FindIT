@@ -39,7 +39,7 @@ alert(result.message);
 
 localStorage.setItem("token", result.token);
 
-  navigate("/");
+  navigate("/dashboard");
   } catch (error) {
     alert(error.response?.data?.message || "Login failed.");
   } finally {
@@ -68,7 +68,7 @@ localStorage.setItem("token", result.token);
            onChange={handleChange}
            autoComplete="email"
            placeholder="Enter your email"
-           className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition"
+           className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-4 outline-none focus:border-slate-500 focus:ring-2 focus:ring-slate-200 transition"
             />
         </div>
       </div>
@@ -91,7 +91,7 @@ localStorage.setItem("token", result.token);
            onChange={handleChange}
            autoComplete="current-password"
            placeholder="Enter your password"
-            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-12 outline-none focus:border-pink-500 focus:ring-2 focus:ring-pink-200 transition"
+            className="w-full rounded-xl border border-gray-300 py-3 pl-11 pr-12 outline-none focus:border-slate-500 focus:ring-2 focus:ring-pink-200 transition"
            />          
 
           <button
@@ -108,7 +108,7 @@ localStorage.setItem("token", result.token);
       <div className="flex justify-end">
         <button
           type="button"
-          className="text-sm text-pink-600 hover:underline"
+          className="text-sm text-slate-600 hover:underline"
         >
           Forgot Password?
         </button>
@@ -117,7 +117,7 @@ localStorage.setItem("token", result.token);
        <button
         type="submit"
         disabled={loading}
-        className="w-full bg-pink-600 hover:bg-pink-700 disabled:bg-pink-300 text-white py-3 rounded-xl font-semibold transition"
+        className="w-full bg-slate-600 hover:bg-slate-700 disabled:bg-slate-300 text-white py-3 rounded-xl font-semibold transition"
         >
   {loading ? "Logging In..." : "Login"}
 </button>
@@ -127,7 +127,7 @@ localStorage.setItem("token", result.token);
         Don't have an account?{" "}
         <Link
           to="/register"
-          className="text-pink-600 font-semibold hover:underline"
+          className="text-slate-600 font-semibold hover:underline"
         >
           Register
         </Link>

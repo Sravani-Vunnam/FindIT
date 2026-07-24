@@ -19,7 +19,7 @@ const HeroSlider = () => {
   }, []);
  
   return (
-  <div className="relative w-full max-w-xl h-[500px] rounded-[32px] overflow-hidden shadow-2xl border border-pink-100">
+  <div className="relative w-full max-w-xl h-[500px] rounded-[32px] overflow-hidden shadow-2xl border border-slate-100">
 
     {/* Main Image */}
     <img
@@ -31,13 +31,13 @@ const HeroSlider = () => {
     {/* ⭐ Floating Card 1 */}
     <div className="absolute top-5 left-5 bg-white rounded-2xl shadow-lg px-4 py-3 float">
       <p className="text-sm text-gray-500">Items Returned</p>
-      <h3 className="text-2xl font-bold text-pink-600">1200+</h3>
+      <h3 className="text-2xl font-bold text-slate-600">30+</h3>
     </div>
 
     {/* ⭐ Floating Card 2 */}
-    <div className="absolute top-24 -right-4 bg-pink-600 text-white rounded-2xl shadow-xl px-5 py-4 float">
+    <div className="absolute top-24 -right-4 bg-slate-600 text-white rounded-2xl shadow-xl px-5 py-4 float">
       <p className="text-sm">Community</p>
-      <h3 className="text-xl font-bold">5000+ Students</h3>
+      <h3 className="text-xl font-bold">500+ Students</h3>
     </div>
 
     {/* Bottom Overlay */}
@@ -63,7 +63,7 @@ const HeroSlider = () => {
           onClick={() => setCurrent(index)}
           className={`h-3 w-3 rounded-full transition-all duration-300 ${
             current === index
-              ? "bg-pink-600 w-8"
+              ? "bg-slate-600 w-8"
               : "bg-white"
           }`}
         />

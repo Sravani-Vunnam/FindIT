@@ -1,11 +1,18 @@
 const pool = require("../config/db");
 const createClaimService = async (data, user) => {
 
-    const { itemId, message } = data;
+    const {
+    itemId,
+    message,
+    contactNumber,
+    preferredMeetingLocation
+} = data;
 
-    if (!itemId || !message) {
-        throw new Error("Item ID and message are required.");
-    }
+    if (!itemId || !message || !contactNumber) {
+    throw new Error(
+        "Item ID, message and contact number are required."
+    );
+}
 
     const [items] = await pool.execute(
         "SELECT * FROM items WHERE id = ?",
@@ -38,42 +45,54 @@ const createClaimService = async (data, user) => {
         throw new Error("You have already submitted a claim for this item.");
     }
 
-    const [result] = await pool.execute(
-        `INSERT INTO claims
-        (item_id, requester_id, message, status)
-        VALUES (?, ?, ?, ?)`,
-        [
-            itemId,
-            user.userId,
-            message,
-            "Pending"
-        ]
-    );
+   const [result] = await pool.execute(
+    `INSERT INTO claims
+    (
+        item_id,
+        requester_id,
+        message,
+        contact_number,
+        preferred_meeting_location,
+        status
+    )
+    VALUES (?, ?, ?, ?, ?, ?)`,
+    [
+        itemId,
+        user.userId,
+        message,
+        contactNumber,
+        preferredMeetingLocation || null,
+        "Pending"
+    ]
+);
 
     return {
-        id: result.insertId,
-        itemId,
-        requesterId: user.userId,
-        message,
-        status: "Pending"
-    };
+    id: result.insertId,
+    itemId,
+    requesterId: user.userId,
+    message,
+    contactNumber,
+    preferredMeetingLocation,
+    status: "Pending"
+};
 };
 const getClaimsForMyItemsService = async (ownerId) => {
 
     const [rows] = await pool.execute(
         `
-        SELECT
-            c.*,
-            u.name,
-            u.email,
-            i.title
-        FROM claims c
-        JOIN items i
-            ON c.item_id = i.id
-        JOIN users u
-            ON c.requester_id = u.id
-        WHERE i.owner_id = ?
-        ORDER BY c.created_at DESC
+       SELECT
+    c.*,
+    u.name,
+    u.email,
+    i.title,
+    i.type AS item_type
+FROM claims c
+JOIN items i
+    ON c.item_id = i.id
+JOIN users u
+    ON c.requester_id = u.id
+WHERE i.owner_id = ?
+ORDER BY c.created_at DESC
         `,
         [ownerId]
     );
@@ -81,7 +100,12 @@ const getClaimsForMyItemsService = async (ownerId) => {
     return rows;
 };
 
-const approveClaimService = async (claimId, ownerId) => {
+const approveClaimService = async (
+    claimId,
+    ownerId,
+    meetingLocation,
+    handoverMessage
+) => {
 
     const connection = await pool.getConnection();
 
@@ -127,22 +151,19 @@ const approveClaimService = async (claimId, ownerId) => {
         await connection.execute(
             `
             UPDATE claims
-            SET status='Rejected',
-                rejected_at=NOW()
-            WHERE item_id=?
-            AND id<>?
-            AND status='Pending'
+SET
+    status='Approved',
+    approved_at=NOW(),
+    meeting_location=?,
+    handover_message=?
+WHERE id=?
             `,
-            [claim.item_id, claimId]
-        );
-
-        await connection.execute(
-            `
-            UPDATE items
-            SET status='Closed'
-            WHERE id=?
-            `,
-            [claim.item_id]
+            [
+    meetingLocation,
+    handoverMessage || null,
+    claimId
+]
+        
         );
 
         await connection.commit();
@@ -229,10 +250,93 @@ const getMyRequestsService = async (requesterId) => {
 
     return rows;
 };
+const markAsReturnedService = async (claimId, userId) => {
+
+    const connection = await pool.getConnection();
+
+    try {
+
+        await connection.beginTransaction();
+
+        const [claims] = await connection.execute(
+            `
+            SELECT
+                c.*,
+                i.owner_id,
+                i.id AS item_id
+            FROM claims c
+            JOIN items i
+            ON c.item_id = i.id
+            WHERE c.id = ?
+            `,
+            [claimId]
+        );
+
+        if (claims.length === 0) {
+            throw new Error("Claim not found.");
+        }
+
+        const claim = claims[0];
+
+        // Only the item owner or the approved requester can mark it as returned
+        if (
+            claim.owner_id != userId &&
+            claim.requester_id != userId
+        ) {
+            throw new Error("Unauthorized.");
+        }
+
+        if (claim.status !== "Approved") {
+            throw new Error("Only approved claims can be marked as returned.");
+        }
+
+        if (claim.returned_at) {
+            throw new Error("This item has already been marked as returned.");
+        }
+
+        await connection.execute(
+            `
+            UPDATE claims
+            SET returned_at = NOW()
+            WHERE id = ?
+            `,
+            [claimId]
+        );
+
+        await connection.execute(
+            `
+            UPDATE items
+            SET status = 'Closed'
+            WHERE id = ?
+            `,
+            [claim.item_id]
+        );
+
+        await connection.commit();
+
+        const [updated] = await connection.execute(
+            "SELECT * FROM claims WHERE id = ?",
+            [claimId]
+        );
+
+        return updated[0];
+
+    } catch (error) {
+
+        await connection.rollback();
+        throw error;
+
+    } finally {
+
+        connection.release();
+
+    }
+};
 module.exports = {
     createClaimService,
     getClaimsForMyItemsService,
     approveClaimService,
     rejectClaimService,
-    getMyRequestsService
+    getMyRequestsService,
+    markAsReturnedService
 };
